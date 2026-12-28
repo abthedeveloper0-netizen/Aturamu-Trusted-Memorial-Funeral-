@@ -1,0 +1,193 @@
+@import "tailwindcss";
+@import "../styles/tokens.css";
+
+@theme inline {
+  --font-serif: var(--font-display), "Georgia", "Times New Roman", serif;
+  --font-sans: var(--font-ui), -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+
+  --color-espresso-980: var(--color-espresso-980);
+  --color-espresso-950: var(--color-espresso-950);
+  --color-espresso-900: var(--color-espresso-900);
+  --color-espresso-850: var(--color-espresso-850);
+  --color-parchment-100: var(--color-parchment-100);
+  --color-parchment-200: var(--color-parchment-200);
+  --color-parchment-300: var(--color-parchment-300);
+
+  --color-gold: var(--color-accent-gold);
+  --color-bronze: var(--color-accent-bronze);
+  --color-urgent-dark: var(--color-urgent-dark);
+  --color-urgent-light: var(--color-urgent-light);
+  --color-whatsapp: var(--color-whatsapp);
+  --color-whatsapp-hover: var(--color-whatsapp-hover);
+}
+
+html,
+body {
+  background-color: var(--color-espresso-950);
+  color: var(--color-ink-on-dark);
+  font-family: var(--font-ui), -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 96px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Visible, accessible keyboard focus states tuned to section polarity */
+:focus-visible {
+  outline: 2px solid var(--color-accent-gold);
+  outline-offset: 3px;
+}
+
+.surface-light :focus-visible {
+  outline: 2px solid var(--color-accent-bronze);
+  outline-offset: 3px;
+}
+
+/* Skip link for keyboard and screen-reader users */
+.skip-link {
+  position: absolute;
+  top: -100px;
+  left: 1rem;
+  z-index: 100;
+  background-color: var(--color-parchment-100);
+  color: var(--color-espresso-950);
+  padding: 0.75rem 1.25rem;
+  font-weight: 600;
+  border: 2px solid var(--color-accent-bronze);
+  border-radius: 4px;
+  transition: top var(--duration-fast) var(--ease-out);
+}
+
+.skip-link:focus {
+  top: 1rem;
+}
+
+.editorial-container {
+  width: 100%;
+  max-width: var(--container-max);
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: clamp(1rem, 3vw, 2rem);
+  padding-right: clamp(1rem, 3vw, 2rem);
+}
+
+/* Calm layered surface rules */
+.card-dark {
+  background-color: var(--color-espresso-900);
+  border: 1px solid var(--border-dark);
+  box-shadow: var(--shadow-card-dark);
+}
+
+.card-light {
+  background-color: #fbf7f1;
+  border: 1px solid var(--border-light);
+  box-shadow: var(--shadow-card-light);
+}
+
+/* Subtle interactive motion gated for pointer devices */
+@media (hover: hover) and (pointer: fine) {
+  .lift-subtle {
+    transition: transform var(--duration-base) var(--ease-out),
+      border-color var(--duration-base) var(--ease-out),
+      background-color var(--duration-base) var(--ease-out);
+  }
+
+  .lift-subtle:hover {
+    transform: translateY(-2px);
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Safe area bottom padding on mobile so sticky action bar never obscures content */
+.mobile-bar-clearance {
+  padding-bottom: calc(var(--sticky-bar-height) + env(safe-area-inset-bottom, 0px));
+}
+
+@media (min-width: 768px) {
+  .mobile-bar-clearance {
+    padding-bottom: 0;
+  }
+}
+
+/* Subtle dignified pulsing dot strictly for 24/7 dispatch indicator */
+@keyframes dispatchPulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.45;
+  }
+}
+
+.dispatch-dot {
+  animation: dispatchPulse 2.4s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dispatch-dot {
+    animation: none;
+  }
+}
+
+/* Ornamental architectural drafting grid for editorial media swap frames */
+.media-slot-pattern {
+  background-image: linear-gradient(
+      to right,
+      rgba(197, 160, 89, 0.07) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      to bottom,
+      rgba(197, 160, 89, 0.07) 1px,
+      transparent 1px
+    );
+  background-size: 32px 32px;
+}
+
+.media-slot-pattern-light {
+  background-image: linear-gradient(
+      to right,
+      rgba(115, 87, 35, 0.07) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      to bottom,
+      rgba(115, 87, 35, 0.07) 1px,
+      transparent 1px
+    );
+  background-size: 32px 32px;
+}
+
+/* Clean print formatting for orders of service and corridor checklists */
+@media print {
+  .no-print {
+    display: none !important;
+  }
+
+  body {
+    background: #ffffff !important;
+    color: #000000 !important;
+  }
+}
