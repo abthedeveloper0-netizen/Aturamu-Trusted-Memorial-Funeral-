@@ -70,12 +70,15 @@ export function Footer() {
                   >
                     {formatPhoneDisplay(siteConfig.dispatchPhone)}
                   </a>
-                  <a
-                    href={formatPhoneHref(siteConfig.secondaryPhone)}
-                    className="block tabular-nums text-xs hover:text-[var(--color-ink-on-dark)]"
-                  >
-                    {formatPhoneDisplay(siteConfig.secondaryPhone)}
-                  </a>
+                  {siteConfig.secondaryPhone &&
+                  siteConfig.secondaryPhone !== siteConfig.dispatchPhone ? (
+                    <a
+                      href={formatPhoneHref(siteConfig.secondaryPhone)}
+                      className="block tabular-nums text-xs hover:text-[var(--color-ink-on-dark)]"
+                    >
+                      {formatPhoneDisplay(siteConfig.secondaryPhone)}
+                    </a>
+                  ) : null}
                 </div>
               </li>
               <li className="flex items-center gap-2.5">

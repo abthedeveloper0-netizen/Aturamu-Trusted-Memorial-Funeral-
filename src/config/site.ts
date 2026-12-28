@@ -21,7 +21,7 @@ export const siteConfig = {
   tagline:
     "Dignified undertaking, 24/7 emergency ambulance response, dedicated hearse transit, and multi-day funeral coordination.",
   dispatchPhone: process.env.NEXT_PUBLIC_DISPATCH_PHONE || "+2348000000000",
-  secondaryPhone: process.env.NEXT_PUBLIC_SECONDARY_PHONE || "+2348000000001",
+  secondaryPhone: process.env.NEXT_PUBLIC_SECONDARY_PHONE?.trim() || null,
   whatsappNumber: (
     process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || "2348000000000"
   ).replace(/[^\d]/g, ""),
