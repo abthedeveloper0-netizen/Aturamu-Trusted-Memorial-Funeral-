@@ -41,15 +41,8 @@ export function JsonLd() {
     })),
     hasOfferCatalog: {
       "@type": "OfferCatalog",
-      name: "Funeral, Undertaking, and Ambulance Services",
+      name: "Funeral, Undertaking, and Hearse Repatriation Services",
       itemListElement: [
-        {
-          "@type": "Offer",
-          itemOffered: {
-            "@type": "Service",
-            name: "24/7 Emergency Medical Ambulance Dispatch",
-          },
-        },
         {
           "@type": "Offer",
           itemOffered: {
@@ -74,14 +67,6 @@ export function JsonLd() {
       ],
     },
   };
-
-  if (siteConfig.coordinates) {
-    schema.geo = {
-      "@type": "GeoCoordinates",
-      latitude: siteConfig.coordinates.lat,
-      longitude: siteConfig.coordinates.lng,
-    };
-  }
 
   return (
     <script

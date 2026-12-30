@@ -34,22 +34,6 @@ export function Footer() {
             <p className="mt-4 max-w-[38ch] text-sm leading-relaxed">
               {siteConfig.tagline}
             </p>
-            <dl className="mt-5 space-y-1.5 border-t border-[var(--border-dark-subtle)] pt-4 text-xs">
-              <div>
-                <dt className="inline font-semibold text-[var(--color-ink-on-dark)]">
-                  CAC / RC:{" "}
-                </dt>
-                <dd className="inline">{siteConfig.compliance.cacNumber}</dd>
-              </div>
-              <div>
-                <dt className="inline font-semibold text-[var(--color-ink-on-dark)]">
-                  Mortuary License:{" "}
-                </dt>
-                <dd className="inline">
-                  {siteConfig.compliance.mortuaryLicense}
-                </dd>
-              </div>
-            </dl>
           </div>
 
           {/* Dispatch & Contact */}
@@ -128,7 +112,7 @@ export function Footer() {
                   href="/#dispatch"
                   className="hover:text-[var(--color-ink-on-dark)]"
                 >
-                  Ambulance & Hearses
+                  Hearses & Repatriation
                 </Link>
               </li>
               <li>

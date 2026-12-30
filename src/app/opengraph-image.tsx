@@ -110,7 +110,7 @@ export default function OpenGraphImage() {
                 lineHeight: 1.4,
               }}
             >
-              Undertaking · 24/7 Medical Ambulance · Hearse & Repatriation ·
+              Undertaking · Ceremonial Hearse Fleet · Repatriation ·
               Multi-Day Funeral Coordination
             </div>
           </div>

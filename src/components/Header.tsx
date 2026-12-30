@@ -85,7 +85,7 @@ export function Header() {
                 {siteConfig.shortName}
               </span>
               <span className="block truncate text-[11px] text-[var(--color-ink-on-dark-muted)]">
-                Undertaking · Ambulance · Funeral Care
+                Undertaking · Hearse Fleet · Funeral Care
               </span>
             </span>
           </Link>

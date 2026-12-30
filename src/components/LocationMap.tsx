@@ -1,26 +1,15 @@
-"use client";
-
-import { useState } from "react";
 import { ExternalLink, MapPin, Navigation } from "lucide-react";
 import { siteConfig } from "@/config/site";
 
 export function LocationMap() {
-  const [loadInteractiveMap, setLoadInteractiveMap] = useState(false);
-
-  const coords = siteConfig.coordinates;
   const query = encodeURIComponent(
-    coords ? `${coords.lat},${coords.lng}` : `${siteConfig.officeAddress}, ${siteConfig.cityState}`
+    `${siteConfig.officeAddress}, ${siteConfig.cityState}`
   );
 
-  const googleDirectionsUrl = siteConfig.googleMapsUrl || `https://maps.google.com/?q=${query}`;
+  const googleDirectionsUrl =
+    siteConfig.googleMapsUrl || `https://maps.google.com/?q=${query}`;
   const appleDirectionsUrl = `https://maps.apple.com/?q=${query}`;
-  const wazeDirectionsUrl = coords
-    ? `https://waze.com/ul?ll=${coords.lat},${coords.lng}&navigate=yes`
-    : `https://waze.com/ul?q=${query}`;
-
-  const osmEmbedUrl = coords
-    ? `https://www.openstreetmap.org/export/embed.html?bbox=${coords.lng - 0.015}%2C${coords.lat - 0.01}%2C${coords.lng + 0.015}%2C${coords.lat + 0.01}&layer=mapnik&marker=${coords.lat}%2C${coords.lng}`
-    : null;
+  const wazeDirectionsUrl = `https://waze.com/ul?q=${query}`;
 
   return (
     <section
@@ -39,8 +28,8 @@ export function LocationMap() {
             </h2>
             <p className="mt-3 text-sm leading-relaxed text-[var(--color-ink-on-light-muted)]">
               Walk-in family consultations and dispatch coordination operate
-              around the clock. To preserve mobile data on 3G/4G connections,
-              the interactive map loads only when requested.
+              around the clock. Open turn-by-turn directions directly in your
+              preferred maps app.
             </p>
 
             <div className="mt-5 flex items-start gap-2.5 border-t border-[var(--border-light)] pt-4 text-sm">
@@ -94,40 +83,20 @@ export function LocationMap() {
 
           <div className="lg:col-span-7">
             <div className="relative aspect-[16/10] w-full overflow-hidden rounded-sm border border-[var(--border-light-gold)] bg-[#EDE5D8]">
-              {osmEmbedUrl && loadInteractiveMap ? (
-                <iframe
-                  title={`Map showing ${siteConfig.businessName}`}
-                  src={osmEmbedUrl}
-                  loading="lazy"
-                  className="h-full w-full border-0"
+              <div className="media-slot-pattern-light flex h-full w-full flex-col items-center justify-center p-6 text-center">
+                <MapPin
+                  className="h-9 w-9 text-[var(--color-accent-bronze)]"
+                  aria-hidden="true"
                 />
-              ) : (
-                <div className="media-slot-pattern-light flex h-full w-full flex-col items-center justify-center p-6 text-center">
-                  <MapPin
-                    className="h-9 w-9 text-[var(--color-accent-bronze)]"
-                    aria-hidden="true"
-                  />
-                  <h3 className="mt-3 font-serif text-2xl font-semibold text-[var(--color-ink-on-light)]">
-                    {osmEmbedUrl
-                      ? "Interactive Street Map"
-                      : siteConfig.cityState}
-                  </h3>
-                  <p className="mt-2 max-w-[44ch] text-xs leading-relaxed text-[var(--color-ink-on-light-muted)] sm:text-sm">
-                    {osmEmbedUrl
-                      ? "Tap below to load OpenStreetMap tiles, or open direct turn-by-turn navigation in Google Maps, Apple Maps, or Waze."
-                      : "Use the navigation links above to open directions in Google Maps, Apple Maps, or Waze. Contact dispatch on WhatsApp for exact gate directions."}
-                  </p>
-                  {osmEmbedUrl ? (
-                    <button
-                      type="button"
-                      onClick={() => setLoadInteractiveMap(true)}
-                      className="mt-5 inline-flex min-h-[44px] items-center justify-center rounded-sm bg-[var(--color-espresso-950)] px-5 text-sm font-semibold text-[var(--color-parchment-100)] hover:bg-[var(--color-espresso-900)]"
-                    >
-                      Load Interactive Map
-                    </button>
-                  ) : null}
-                </div>
-              )}
+                <h3 className="mt-3 font-serif text-2xl font-semibold text-[var(--color-ink-on-light)]">
+                  {siteConfig.cityState}
+                </h3>
+                <p className="mt-2 max-w-[44ch] text-xs leading-relaxed text-[var(--color-ink-on-light-muted)] sm:text-sm">
+                  Use the navigation links to open directions in Google Maps,
+                  Apple Maps, or Waze. Contact dispatch on WhatsApp for exact
+                  gate directions.
+                </p>
+              </div>
             </div>
           </div>
         </div>

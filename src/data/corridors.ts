@@ -29,14 +29,14 @@ export const allCorridors: CorridorRoute[] = [
     hubOrigin: "Ilawe-Ekiti, Ekiti State",
     destinationSummary:
       "Ado-Ekiti, Ikere, Ijero, Oye, Ikole, Ido-Osi, Aramoko, Efon-Alaaye, Emure, Ise/Orun, Omuo & environs",
-    typicalPlanningWindow: "Immediate dispatch (medical) or same-day scheduled hearse",
+    typicalPlanningWindow: "Same-day pickup or scheduled ceremonial hearse",
     summary:
-      "Rapid emergency medical ambulance response and scheduled ceremonial hearse transfers across hospitals, homes, churches, mosques, and cemeteries throughout Ekiti State.",
+      "Rapid residence or hospital pickup and scheduled ceremonial hearse transfers across homes, churches, mosques, and cemeteries throughout Ekiti State.",
     serviceOptions: [
-      "24/7 emergency medical ambulance response and hospital-to-hospital transfer",
       "Rapid residence or hospital pickup to cold-storage mortuary facility",
       "Scheduled hearse transfer to Wake-Keeping, Church Service, or Cemetery",
       "Early morning departure coordination for weekend village & compound ceremonies",
+      "Executive escort & uniformed pallbearer protocol on request",
     ],
     requiredDocuments: [
       "Hospital discharge / medical death notification (for mortuary admissions)",

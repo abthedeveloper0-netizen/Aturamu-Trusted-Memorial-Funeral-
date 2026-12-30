@@ -36,7 +36,7 @@ test("buildPackageQuoteMessage omits pricing figures and confirms WhatsApp-only 
 test("buildImmediateDispatchMessage includes required urgent fields and privacy notice", () => {
   const msg = buildImmediateDispatchMessage({
     businessName: "Aturamu Trusted Memorial Funeral Home",
-    serviceType: "24/7 Medical Emergency Ambulance",
+    serviceType: "Rapid Body Pickup / Evacuation to Mortuary",
     pickupLocation: "Ado-Ekiti, Ekiti State",
     destination: "Ekiti State University Teaching Hospital (EKSUTH)",
     urgencyLevel: "Immediate (Now / Within 1 Hour)",

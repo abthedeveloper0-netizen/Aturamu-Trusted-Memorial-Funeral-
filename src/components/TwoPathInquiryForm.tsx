@@ -2,8 +2,8 @@
 
 import { useState, type FormEvent } from "react";
 import {
-  Ambulance,
   CalendarClock,
+  CarFront,
   CheckCircle2,
   ExternalLink,
   MessageCircle,
@@ -32,7 +32,7 @@ export function TwoPathInquiryForm({
 
   // Path A state (never persisted to localStorage or URL query strings)
   const [serviceType, setServiceType] = useState(
-    "24/7 Medical Emergency Ambulance"
+    "Rapid Body Pickup / Evacuation to Mortuary"
   );
   const [urgencyLevel, setUrgencyLevel] = useState<
     | "Immediate (Now / Within 1 Hour)"
@@ -265,7 +265,7 @@ export function TwoPathInquiryForm({
                       className="h-2 w-2 rounded-full bg-[var(--color-urgent-dark)]"
                       aria-hidden="true"
                     />
-                    <Ambulance
+                    <CarFront
                       className="h-4 w-4 text-[var(--color-accent-gold)]"
                       aria-hidden="true"
                     />
@@ -275,7 +275,7 @@ export function TwoPathInquiryForm({
                       Path A — Immediate Dispatch
                     </span>
                     <span className="block text-[11px] opacity-80">
-                      Ambulance, pickup, rapid release
+                      Pickup, hearse, rapid release
                     </span>
                   </span>
                 </button>
@@ -342,17 +342,17 @@ export function TwoPathInquiryForm({
                           onChange={(e) => setServiceType(e.target.value)}
                           className="mt-1.5 min-h-[46px] w-full rounded-sm border border-[var(--border-dark)] bg-[var(--color-espresso-950)] px-3 text-sm text-[var(--color-ink-on-dark)]"
                         >
-                          <option value="24/7 Medical Emergency Ambulance">
-                            24/7 Medical Emergency Ambulance
-                          </option>
                           <option value="Rapid Body Pickup / Evacuation to Mortuary">
                             Rapid Body Pickup / Evacuation to Mortuary
                           </option>
                           <option value="Urgent Release & Hearse Transfer (incl. Janazah)">
                             Urgent Release & Hearse Transfer (incl. Janazah)
                           </option>
-                          <option value="Hospital-to-Hospital Transfer">
-                            Hospital-to-Hospital Transfer
+                          <option value="Ceremonial Hearse Procession">
+                            Ceremonial Hearse Procession
+                          </option>
+                          <option value="Interstate Repatriation Transfer">
+                            Interstate Repatriation Transfer
                           </option>
                         </select>
                       </div>

@@ -1,7 +1,7 @@
 import Link from "next/link";
 import {
-  Ambulance,
   CalendarClock,
+  CarFront,
   MapPin,
   MessageCircle,
   Phone,
@@ -22,8 +22,8 @@ const pillars = [
     body: "Embalming, cold storage, dressing, viewing preparation, and licensing support.",
   },
   {
-    title: "Ambulance & Transport",
-    body: "24/7 medical ambulance response kept strictly separate from ceremonial hearses and repatriation.",
+    title: "Hearse & Repatriation",
+    body: "Dedicated ceremonial hearses, executive escorts, and interstate highway repatriation across Nigeria.",
   },
   {
     title: "Funeral Services",
@@ -34,7 +34,7 @@ const pillars = [
 export function Hero() {
   const emergencyWaUrl = buildWhatsAppUrl(
     siteConfig.whatsappNumber,
-    `URGENT DISPATCH — Hello ${siteConfig.businessName}, we need immediate ambulance or body pickup assistance.`
+    `URGENT DISPATCH — Hello ${siteConfig.businessName}, we need immediate body pickup or hearse dispatch assistance.`
   );
 
   return (
@@ -153,15 +153,15 @@ export function Hero() {
                     className="h-2 w-2 shrink-0 rounded-full bg-[var(--color-urgent-dark)]"
                     aria-hidden="true"
                   />
-                  <Ambulance
+                  <CarFront
                     className="h-4 w-4 text-[var(--color-accent-gold)]"
                     aria-hidden="true"
                   />
                   <span>Immediate / Emergency Need</span>
                 </div>
                 <p className="mt-2 text-sm leading-relaxed text-[var(--color-ink-on-dark-muted)]">
-                  24/7 medical ambulance dispatch, urgent residence or hospital
-                  body pickup, and rapid-release coordination.
+                  24/7 urgent residence or hospital body pickup, cold-storage
+                  admission, and rapid-release hearse coordination.
                 </p>
                 <div className="mt-4 flex flex-wrap gap-2.5">
                   <a

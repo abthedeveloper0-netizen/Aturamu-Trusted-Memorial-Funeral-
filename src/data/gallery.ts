@@ -7,7 +7,7 @@ export interface GalleryImage {
   caption: string;
   category:
     | "hero"
-    | "ambulance"
+    | "hearse"
     | "interstate"
     | "caskets"
     | "pallbearers";
@@ -87,43 +87,42 @@ export const heroGallery: GalleryImage[] = [
 ];
 
 /**
- * Vehicle & Emergency Dispatch Carousel (portrait/square photos handled with
- * ambient blurred espresso backdrop so zero distortion or cropping occurs).
+ * Ceremonial Hearse & Procession Vehicle Carousel (portrait/square photos handled
+ * with ambient blurred espresso backdrop so zero distortion or cropping occurs).
  */
-export const ambulanceGallery: GalleryImage[] = [
+export const ceremonialVehicleGallery: GalleryImage[] = [
   {
-    id: "amb-01",
+    id: "hearse-01",
     src: "/media/optimized/ambulance-01.webp",
-    alt: "Dressed Mercedes ceremonial vehicle staged for procession duty",
+    alt: "Dressed Mercedes ceremonial hearse staged for procession duty",
     caption: "Ceremonial transfer vehicle prepared with soft ribbon drapery",
-    category: "ambulance",
+    category: "hearse",
     width: 756,
     height: 1008,
     orientation: "portrait",
     objectPosition: "center 40%",
   },
   {
-    id: "amb-02",
+    id: "hearse-02",
     src: "/media/optimized/ambulance-02.webp",
     alt: "Floral-draped Cadillac funeral hearse staged under canopy",
     caption: "Executive ceremonial hearse dressed with floral family tribute",
-    category: "ambulance",
+    category: "hearse",
     width: 825,
     height: 1100,
     orientation: "portrait",
     objectPosition: "center 38%",
   },
   {
-    id: "amb-03",
-    src: "/media/optimized/ambulance-03.webp",
-    alt: "White luxury SUV escort vehicle parked at dusk",
-    caption: "Luxury SUV escort unit (framed compactly to preserve source sharpness)",
-    category: "ambulance",
-    width: 486,
-    height: 358,
+    id: "hearse-03",
+    src: "/media/optimized/interstate-01.webp",
+    alt: "White ceremonial SUV and escort team in matching traditional attire",
+    caption: "Lead escort unit & traditional protocol team",
+    category: "hearse",
+    width: 960,
+    height: 540,
     orientation: "landscape",
-    objectPosition: "center",
-    lowRes: true,
+    objectPosition: "center 25%",
   },
 ];
 

@@ -59,7 +59,7 @@ export function buildCorridorInquiryMessage({
   return [
     `Hello ${businessName},`,
     "",
-    "Service Pillar: Ambulance, Hearse & Repatriation",
+    "Service Pillar: Hearse Fleet & Repatriation",
     `Route / Corridor: ${corridorName}`,
     `Requested Service: ${serviceType}`,
     "Inquiry Type: Route Availability & Permit Guidance",

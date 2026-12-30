@@ -1,6 +1,5 @@
 import Link from "next/link";
 import {
-  Ambulance,
   ArrowUpRight,
   FileCheck2,
   Globe2,
@@ -11,7 +10,7 @@ import {
 import { EditorialCollage } from "@/components/EditorialCollage";
 import { MediaCarousel } from "@/components/MediaCarousel";
 import {
-  ambulanceGallery,
+  ceremonialVehicleGallery,
   interstateGallery,
   showroomCollageGallery,
 } from "@/data/gallery";
@@ -23,9 +22,6 @@ import { buildCorridorInquiryMessage, buildWhatsAppUrl } from "@/lib/whatsapp";
 export function AmbulanceCorridorsSection() {
   const corridors = getActiveCorridors();
 
-  const medicalItems = fleetPillars.filter(
-    (item) => item.category === "medical_ambulance"
-  );
   const hearseItems = fleetPillars.filter(
     (item) => item.category === "hearse_transit"
   );
@@ -42,69 +38,19 @@ export function AmbulanceCorridorsSection() {
             id="dispatch-heading"
             className="font-serif text-[clamp(2rem,3.6vw,3.1rem)] font-semibold leading-[1.1] tracking-[-0.01em]"
           >
-            Ambulance Dispatch, Hearse Fleet & Repatriation
+            Hearse Fleet & Interstate Repatriation
           </h2>
           <p className="mt-4 text-base leading-relaxed text-[var(--color-ink-on-light-muted)]">
-            Nigerian public-health rules strictly separate emergency medical
-            ambulances from funeral hearses. Our fleet mirrors that boundary:
-            medical response vehicles serve living patients exclusively, while
-            purpose-built hearses and long-distance transit units convey loved
-            ones with dignity and full transit documentation.
+            Purpose-built ceremonial hearses and long-distance transit units
+            maintained solely to convey loved ones with dignity across local
+            processions and interstate corridors with full transit
+            documentation.
           </p>
         </div>
 
-        {/* Compliance Split: Medical Ambulance vs. Hearse Fleet */}
+        {/* Hearse Fleet & Repatriation Units */}
         <div className="mt-10 grid grid-cols-1 gap-6 lg:grid-cols-2">
-          {medicalItems.map((item) => (
-            <article
-              key={item.id}
-              className="card-light flex flex-col justify-between rounded-sm p-6"
-            >
-              <div>
-                <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border-light)] pb-3">
-                  <span className="inline-flex items-center gap-2 text-xs font-semibold text-[var(--color-urgent-light)]">
-                    <span
-                      className="h-2 w-2 rounded-full bg-[var(--color-urgent-light)]"
-                      aria-hidden="true"
-                    />
-                    {item.categoryLabel}
-                  </span>
-                  <Ambulance
-                    className="h-5 w-5 text-[var(--color-accent-bronze)]"
-                    aria-hidden="true"
-                  />
-                </div>
-                <h3 className="mt-4 font-serif text-2xl font-semibold">
-                  {item.title}
-                </h3>
-                <p className="mt-2.5 text-sm leading-relaxed text-[var(--color-ink-on-light-muted)]">
-                  {item.summary}
-                </p>
-                <ul className="mt-4 space-y-2 text-sm">
-                  {item.highlights.map((point) => (
-                    <li key={point} className="flex items-start gap-2.5">
-                      <span
-                        className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#C5A059]"
-                        aria-hidden="true"
-                      />
-                      <span>{point}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-              <div className="mt-6">
-                <MediaCarousel
-                  images={ambulanceGallery}
-                  label="Emergency and ceremonial transfer vehicles"
-                  tone="light"
-                  aspectClass="aspect-[4/3]"
-                  caption={item.complianceNote}
-                />
-              </div>
-            </article>
-          ))}
-
-          {hearseItems.slice(0, 1).map((item) => (
+          {hearseItems.map((item, idx) => (
             <article
               key={item.id}
               className="card-light flex flex-col justify-between rounded-sm p-6"
@@ -114,10 +60,17 @@ export function AmbulanceCorridorsSection() {
                   <span className="inline-flex items-center gap-2 text-xs font-semibold text-[var(--color-accent-bronze)]">
                     {item.categoryLabel}
                   </span>
-                  <ShieldAlert
-                    className="h-5 w-5 text-[var(--color-accent-bronze)]"
-                    aria-hidden="true"
-                  />
+                  {idx === 0 ? (
+                    <ShieldAlert
+                      className="h-5 w-5 text-[var(--color-accent-bronze)]"
+                      aria-hidden="true"
+                    />
+                  ) : (
+                    <FileCheck2
+                      className="h-5 w-5 text-[var(--color-accent-bronze)]"
+                      aria-hidden="true"
+                    />
+                  )}
                 </div>
                 <h3 className="mt-4 font-serif text-2xl font-semibold">
                   {item.title}
@@ -139,8 +92,14 @@ export function AmbulanceCorridorsSection() {
               </div>
               <div className="mt-6">
                 <MediaCarousel
-                  images={interstateGallery.slice(0, 3)}
-                  label="Ceremonial hearse showcase"
+                  images={
+                    idx === 0 ? ceremonialVehicleGallery : interstateGallery
+                  }
+                  label={
+                    idx === 0
+                      ? "Ceremonial hearse showcase"
+                      : "Interstate repatriation transit fleet"
+                  }
                   tone="light"
                   aspectClass="aspect-[4/3]"
                   caption={item.complianceNote}
@@ -149,46 +108,6 @@ export function AmbulanceCorridorsSection() {
             </article>
           ))}
         </div>
-
-        {/* Repatriation Transit Unit Highlight */}
-        {hearseItems.slice(1).map((item) => (
-          <div
-            key={item.id}
-            className="card-light mt-6 grid grid-cols-1 items-center gap-6 rounded-sm p-6 lg:grid-cols-12"
-          >
-            <div className="lg:col-span-7">
-              <p className="text-xs font-semibold text-[var(--color-accent-bronze)]">
-                {item.categoryLabel}
-              </p>
-              <h3 className="mt-2 font-serif text-2xl font-semibold sm:text-3xl">
-                {item.title}
-              </h3>
-              <p className="mt-3 text-sm leading-relaxed text-[var(--color-ink-on-light-muted)]">
-                {item.summary}
-              </p>
-              <ul className="mt-4 space-y-2 text-sm">
-                {item.highlights.map((point) => (
-                  <li key={point} className="flex items-start gap-2.5">
-                    <FileCheck2
-                      className="mt-0.5 h-4 w-4 shrink-0 text-[var(--color-accent-bronze)]"
-                      aria-hidden="true"
-                    />
-                    <span>{point}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-            <div className="lg:col-span-5">
-              <MediaCarousel
-                images={interstateGallery}
-                label="Interstate repatriation transit fleet"
-                tone="light"
-                aspectClass="aspect-[4/3]"
-                caption={item.complianceNote}
-              />
-            </div>
-          </div>
-        ))}
 
         {/* Structured Interstate & International Corridors */}
         <div className="mt-16 border-t border-[var(--border-light)] pt-12">
@@ -216,7 +135,7 @@ export function AmbulanceCorridorsSection() {
                     route.regionType === "international"
                       ? "International Repatriation & Clearance"
                       : route.regionType === "local"
-                        ? "Local Ambulance or Hearse Transfer"
+                        ? "Local Pickup or Hearse Transfer"
                         : "Interstate Hearse & Repatriation",
                 })
               );

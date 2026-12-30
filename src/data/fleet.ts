@@ -1,33 +1,14 @@
-import type { MediaSlotId } from "@/config/media";
-
 export interface FleetItem {
   id: string;
-  category: "medical_ambulance" | "hearse_transit" | "ceremonial_setup";
+  category: "hearse_transit" | "ceremonial_setup";
   categoryLabel: string;
   title: string;
   summary: string;
   highlights: string[];
-  mediaSlotId: MediaSlotId;
   complianceNote: string;
 }
 
 export const fleetPillars: FleetItem[] = [
-  {
-    id: "medical-ambulance",
-    category: "medical_ambulance",
-    categoryLabel: "Medical Emergency Response",
-    title: "24/7 Emergency & Medical Transport Ambulances",
-    summary:
-      "Dedicated exclusively to living patient emergencies, hospital-to-hospital transfers, discharge transport, and standby event medical coverage. Never used to convey human remains.",
-    highlights: [
-      "Immediate 24/7 dispatch triage by phone or WhatsApp",
-      "Oxygen support, stretcher bed, and trained attendants",
-      "Inter-facility transfers, airport medical meets, and home pickups",
-    ],
-    mediaSlotId: "ambulance",
-    complianceNote:
-      "Separated strictly from funeral hearses in line with Nigerian state health regulations.",
-  },
   {
     id: "ceremonial-hearse",
     category: "hearse_transit",
@@ -40,7 +21,6 @@ export const fleetPillars: FleetItem[] = [
       "Uniformed drivers and escort coordination on request",
       "Available for Christian, traditional, and rapid-release schedules",
     ],
-    mediaSlotId: "hearse",
     complianceNote:
       "Dedicated solely to deceased transport and ceremonial processions.",
   },
@@ -56,7 +36,6 @@ export const fleetPillars: FleetItem[] = [
       "Scheduled rest stops and WhatsApp live status updates for diaspora & family",
       "Transit permit packet prepared with local health authorities",
     ],
-    mediaSlotId: "interstateFleet",
     complianceNote:
       "Departures require valid death certificate, embalming certificate, and LGA burial/transit permit.",
   },
@@ -72,7 +51,6 @@ export const fleetPillars: FleetItem[] = [
       "Executive canopies, cooling fans, chairs, and podium setup",
       "Optional photography, videography, and livestreaming link support",
     ],
-    mediaSlotId: "chapelSetup",
     complianceNote:
       "Scaled to venue layout and confirmed after WhatsApp walkthrough.",
   },
@@ -88,7 +66,6 @@ export const fleetPillars: FleetItem[] = [
       "Custom interior lining tones matched to family wishes",
       "Outer wooden crating coordinated for international air freight",
     ],
-    mediaSlotId: "casketShowroom",
     complianceNote:
       "Availability and exact finish confirmed directly on WhatsApp.",
   },
@@ -104,7 +81,6 @@ export const fleetPillars: FleetItem[] = [
       "Coordinated seating transitions for elders, in-laws, and dignitaries",
       "Discreet crowd flow management at home and cemetery gates",
     ],
-    mediaSlotId: "pallbearers",
     complianceNote:
       "Team size scaled to package tier and ceremony schedule.",
   },

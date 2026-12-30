@@ -31,7 +31,7 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.siteUrl),
   title: {
-    default: `${siteConfig.businessName} | Undertaking, 24/7 Ambulance & Funeral Care`,
+    default: `${siteConfig.businessName} | Undertaking, Hearse Fleet & Funeral Care`,
     template: `%s | ${siteConfig.shortName}`,
   },
   description: siteConfig.tagline,
@@ -41,14 +41,14 @@ export const metadata: Metadata = {
     siteName: siteConfig.businessName,
     title: `${siteConfig.businessName} — 24/7 Dispatch & Dignified Funeral Care`,
     description:
-      "Immediate 24/7 medical ambulance response, dedicated hearse & interstate repatriation, mortuary care, multi-day ceremonies, and digital programmes. Quotes confirmed strictly via WhatsApp.",
+      "Immediate 24/7 pickup & dispatch, dedicated hearse & interstate repatriation, mortuary care, multi-day ceremonies, and digital programmes. Quotes confirmed strictly via WhatsApp.",
     url: siteConfig.siteUrl,
   },
   twitter: {
     card: "summary_large_image",
     title: `${siteConfig.businessName} — 24/7 Dispatch & Funeral Care`,
     description:
-      "Undertaking, 24/7 emergency ambulance, hearse repatriation, and multi-day Nigerian funeral coordination. Quotes & payments strictly via WhatsApp.",
+      "Undertaking, 24/7 hearse & repatriation dispatch, and multi-day Nigerian funeral coordination. Quotes & payments strictly via WhatsApp.",
   },
 };
 

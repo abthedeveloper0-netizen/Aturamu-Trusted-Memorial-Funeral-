@@ -2,15 +2,6 @@ const rawCorridors =
   process.env.NEXT_PUBLIC_CORRIDORS ??
   "ekiti-metro,ekiti-south-west,ekiti-south-east,ekiti-abuja,ekiti-south-south,international-repatriation";
 
-const parsedLat = process.env.NEXT_PUBLIC_MAP_LAT
-  ? Number(process.env.NEXT_PUBLIC_MAP_LAT)
-  : NaN;
-const parsedLng = process.env.NEXT_PUBLIC_MAP_LNG
-  ? Number(process.env.NEXT_PUBLIC_MAP_LNG)
-  : NaN;
-
-const hasCoordinates = Number.isFinite(parsedLat) && Number.isFinite(parsedLng);
-
 export const siteConfig = {
   businessName:
     process.env.NEXT_PUBLIC_BUSINESS_NAME ||
@@ -19,7 +10,7 @@ export const siteConfig = {
   siteUrl:
     process.env.NEXT_PUBLIC_SITE_URL || "https://example-aturamu-memorial.ng",
   tagline:
-    "Dignified undertaking, 24/7 emergency ambulance response, dedicated hearse transit, and multi-day funeral coordination.",
+    "Dignified undertaking, 24/7 rapid body pickup, dedicated ceremonial hearse transit, and multi-day funeral coordination.",
   dispatchPhone: process.env.NEXT_PUBLIC_DISPATCH_PHONE || "+2348000000000",
   secondaryPhone: process.env.NEXT_PUBLIC_SECONDARY_PHONE?.trim() || null,
   whatsappNumber: (
@@ -36,20 +27,6 @@ export const siteConfig = {
   googleMapsUrl:
     process.env.NEXT_PUBLIC_GOOGLE_MAPS_URL ||
     "https://maps.google.com/?q=No+41+Adin+Quarters+Ilawe-Ekiti+Ekiti+State+Nigeria",
-  coordinates: hasCoordinates ? { lat: parsedLat, lng: parsedLng } : null,
-  compliance: {
-    cacNumber:
-      process.env.NEXT_PUBLIC_CAC_NUMBER || "Available upon request",
-    mortuaryLicense:
-      process.env.NEXT_PUBLIC_MORTUARY_LICENSE ||
-      "Ekiti State Ministry of Health (details upon request)",
-    nesreaRef:
-      process.env.NEXT_PUBLIC_NESREA_STATUS ||
-      "NESREA-compliant handling (details upon request)",
-    lgaPermit:
-      process.env.NEXT_PUBLIC_LGA_PERMIT ||
-      "Local Government permit & transit liaison",
-  },
   activeCorridorSlugs: rawCorridors
     .split(",")
     .map((slug) => slug.trim())
