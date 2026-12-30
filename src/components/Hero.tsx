@@ -27,7 +27,7 @@ const pillars = [
   },
   {
     title: "Funeral Services",
-    body: "Multi-day Christian rites, traditional ceremonies, rapid-release Islamic support, and digital programmes.",
+    body: "Multi-day Christian rites, traditional ceremonies, and rapid-release Islamic support.",
   },
 ];
 
@@ -165,10 +165,10 @@ export function Hero() {
                 </p>
                 <div className="mt-4 flex flex-wrap gap-2.5">
                   <a
-                    href="#inquiry"
+                    href="#contact"
                     className="inline-flex min-h-[44px] items-center justify-center rounded-sm border border-[var(--border-dark)] px-3.5 text-xs font-semibold text-[var(--color-ink-on-dark)] transition-colors hover:border-[var(--color-accent-gold)]"
                   >
-                    Open Dispatch Form
+                    Contact Details
                   </a>
                   <a
                     href={emergencyWaUrl}
@@ -193,8 +193,8 @@ export function Hero() {
                 </div>
                 <p className="mt-2 text-sm leading-relaxed text-[var(--color-ink-on-dark-muted)]">
                   Multi-day Christian and traditional ceremonies, interstate
-                  transit corridors, diaspora funding coordination, and
-                  shareable digital programmes.
+                  transit, and ceremonial coordination — contact our desk
+                  directly for full details.
                 </p>
                 <div className="mt-4 flex flex-wrap gap-3 text-xs font-semibold">
                   <Link
@@ -204,10 +204,10 @@ export function Hero() {
                     Compare Package Tiers
                   </Link>
                   <Link
-                    href="/tributes"
+                    href="/#contact"
                     className="inline-flex min-h-[44px] items-center text-[var(--color-ink-on-dark)] underline decoration-[var(--border-dark)] underline-offset-4 hover:text-[var(--color-accent-gold)]"
                   >
-                    Tribute Hub & Card Maker
+                    Speak With Our Desk
                   </Link>
                 </div>
               </div>

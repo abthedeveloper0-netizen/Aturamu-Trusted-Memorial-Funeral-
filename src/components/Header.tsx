@@ -12,12 +12,11 @@ import {
 import { buildWhatsAppUrl } from "@/lib/whatsapp";
 
 const navItems = [
-  { href: "/#dispatch", label: "Fleet & Dispatch" },
+  { href: "/#dispatch", label: "Fleet & Transit" },
   { href: "/#care", label: "Undertaking" },
   { href: "/#packages", label: "Packages" },
   { href: "/#schedules", label: "Schedules" },
-  { href: "/tributes", label: "Tributes" },
-  { href: "/#inquiry", label: "Request Quote" },
+  { href: "/#contact", label: "Contact" },
 ];
 
 export function Header() {

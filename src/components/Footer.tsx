@@ -139,18 +139,10 @@ export function Footer() {
               </li>
               <li>
                 <Link
-                  href="/tributes"
+                  href="/#contact"
                   className="hover:text-[var(--color-ink-on-dark)]"
                 >
-                  Digital Tribute Hub
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/#inquiry"
-                  className="hover:text-[var(--color-ink-on-dark)]"
-                >
-                  Dispatch & Quote Form
+                  Contact & Enquiries
                 </Link>
               </li>
             </ul>
