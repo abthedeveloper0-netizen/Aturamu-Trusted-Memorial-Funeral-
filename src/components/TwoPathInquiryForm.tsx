@@ -23,11 +23,7 @@ import {
 
 type InquiryPath = "immediate" | "planned";
 
-export function TwoPathInquiryForm({
-  corridorNames,
-}: {
-  corridorNames: string[];
-}) {
+export function TwoPathInquiryForm() {
   const [path, setPath] = useState<InquiryPath>("immediate");
 
   // Path A state (never persisted to localStorage or URL query strings)
@@ -54,7 +50,7 @@ export function TwoPathInquiryForm({
   );
   const [expectedDates, setExpectedDates] = useState("");
   const [corridorNeeded, setCorridorNeeded] = useState(false);
-  const [corridorRoute, setCorridorRoute] = useState(corridorNames[0] ?? "");
+  const [corridorRoute, setCorridorRoute] = useState("");
   const [diasporaNote, setDiasporaNote] = useState("");
 
   // Honeypot
@@ -642,23 +638,16 @@ export function TwoPathInquiryForm({
                             htmlFor="plan-corridor"
                             className="block text-xs font-semibold text-[var(--color-ink-on-dark-muted)]"
                           >
-                            Route / Corridor
+                            Destination / Transit Route
                           </label>
-                          <select
+                          <input
                             id="plan-corridor"
+                            type="text"
                             value={corridorRoute}
                             onChange={(e) => setCorridorRoute(e.target.value)}
-                            className="mt-1.5 min-h-[46px] w-full rounded-sm border border-[var(--border-dark)] bg-[var(--color-espresso-900)] px-3 text-sm text-[var(--color-ink-on-dark)]"
-                          >
-                            {corridorNames.map((name) => (
-                              <option key={name} value={name}>
-                                {name}
-                              </option>
-                            ))}
-                            <option value="Other Route (specify on WhatsApp)">
-                              Other Route (specify on WhatsApp)
-                            </option>
-                          </select>
+                            placeholder="e.g., Lagos, Abuja, Enugu, or international"
+                            className="mt-1.5 min-h-[46px] w-full rounded-sm border border-[var(--border-dark)] bg-[var(--color-espresso-900)] px-3 text-sm text-[var(--color-ink-on-dark)] placeholder:text-[var(--color-ink-on-dark-muted)]/60"
+                          />
                         </div>
                       ) : null}
                     </div>

@@ -1,8 +1,5 @@
-import Link from "next/link";
 import {
-  ArrowUpRight,
   FileCheck2,
-  Globe2,
   MapPin,
   MessageCircle,
   ShieldAlert,
@@ -15,15 +12,17 @@ import {
   showroomCollageGallery,
 } from "@/data/gallery";
 import { siteConfig } from "@/config/site";
-import { getActiveCorridors } from "@/data/corridors";
 import { fleetPillars } from "@/data/fleet";
-import { buildCorridorInquiryMessage, buildWhatsAppUrl } from "@/lib/whatsapp";
+import { buildWhatsAppUrl } from "@/lib/whatsapp";
 
 export function AmbulanceCorridorsSection() {
-  const corridors = getActiveCorridors();
-
   const hearseItems = fleetPillars.filter(
     (item) => item.category === "hearse_transit"
+  );
+
+  const transitWaUrl = buildWhatsAppUrl(
+    siteConfig.whatsappNumber,
+    `Hello ${siteConfig.businessName}, I would like to inquire about local, interstate, or repatriation transit services.`
   );
 
   return (
@@ -43,7 +42,7 @@ export function AmbulanceCorridorsSection() {
           <p className="mt-4 text-base leading-relaxed text-[var(--color-ink-on-light-muted)]">
             Purpose-built ceremonial hearses and long-distance transit units
             maintained solely to convey loved ones with dignity across local
-            processions and interstate corridors with full transit
+            processions and interstate journeys with full transit
             documentation.
           </p>
         </div>
@@ -109,96 +108,50 @@ export function AmbulanceCorridorsSection() {
           ))}
         </div>
 
-        {/* Structured Interstate & International Corridors */}
-        <div className="mt-16 border-t border-[var(--border-light)] pt-12">
-          <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
-            <div className="max-w-[62ch]">
-              <h3 className="font-serif text-3xl font-semibold">
-                Repatriation & Transit Corridors
-              </h3>
-              <p className="mt-2 text-sm leading-relaxed text-[var(--color-ink-on-light-muted)]">
-                Each corridor has a dedicated checklist page outlining
-                required documentation, transit windows, and WhatsApp dispatch
-                coordination from Ekiti State.
-              </p>
-            </div>
+        {/* Transit Services Highlight */}
+        <div className="card-light mt-12 grid grid-cols-1 items-center gap-6 overflow-hidden rounded-sm p-6 sm:p-8 lg:grid-cols-12">
+          <div className="lg:col-span-6">
+            <p className="inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--color-accent-bronze)]">
+              <MapPin className="h-3.5 w-3.5" aria-hidden="true" />
+              <span>Transit Services Available</span>
+            </p>
+            <h3 className="mt-2 font-serif text-2xl font-semibold sm:text-3xl">
+              Local, Interstate & Repatriation Transfers
+            </h3>
+            <p className="mt-3 text-sm leading-relaxed text-[var(--color-ink-on-light-muted)] sm:text-base">
+              Whether you need a same-day transfer within Ekiti State, a
+              long-distance interstate journey to another state in Nigeria, or
+              repatriation coordination for loved ones returning home, our
+              transit team handles vehicle staging, permit paperwork, and
+              regular WhatsApp updates from departure to arrival.
+            </p>
+            <a
+              href={transitWaUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-5 inline-flex min-h-[46px] items-center gap-2 rounded-sm bg-[var(--color-whatsapp)] px-5 text-sm font-semibold text-[var(--color-parchment-100)] hover:bg-[var(--color-whatsapp-hover)]"
+            >
+              <MessageCircle className="h-4 w-4" aria-hidden="true" />
+              <span>Ask About Transit on WhatsApp</span>
+            </a>
           </div>
 
-          <div className="mt-8 grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
-            {corridors.map((route) => {
-              const waUrl = buildWhatsAppUrl(
-                siteConfig.whatsappNumber,
-                buildCorridorInquiryMessage({
-                  businessName: siteConfig.businessName,
-                  corridorName: route.name,
-                  serviceType:
-                    route.regionType === "international"
-                      ? "International Repatriation & Clearance"
-                      : route.regionType === "local"
-                        ? "Local Pickup or Hearse Transfer"
-                        : "Interstate Hearse & Repatriation",
-                })
-              );
-
-              return (
-                <article
-                  key={route.slug}
-                  className="card-light lift-subtle flex flex-col justify-between rounded-sm p-5"
-                >
-                  <div>
-                    <div className="flex items-center justify-between gap-2 text-xs font-semibold text-[var(--color-accent-bronze)]">
-                      <span className="inline-flex items-center gap-1.5">
-                        {route.regionType === "international" ? (
-                          <Globe2 className="h-3.5 w-3.5" aria-hidden="true" />
-                        ) : (
-                          <MapPin className="h-3.5 w-3.5" aria-hidden="true" />
-                        )}
-                        {route.shortLabel}
-                      </span>
-                      <span className="rounded-sm border border-[var(--border-light-gold)] px-2 py-0.5 text-[11px] font-medium">
-                        Template Route
-                      </span>
-                    </div>
-
-                    <h4 className="mt-3 font-serif text-2xl font-semibold leading-snug">
-                      <Link
-                        href={`/corridors/${route.slug}`}
-                        className="hover:text-[var(--color-accent-bronze)]"
-                      >
-                        {route.name}
-                      </Link>
-                    </h4>
-
-                    <p className="mt-2 text-xs font-medium text-[var(--color-ink-on-light-muted)]">
-                      {route.destinationSummary}
-                    </p>
-                    <p className="mt-3 text-sm leading-relaxed text-[var(--color-ink-on-light)]">
-                      {route.summary}
-                    </p>
-                  </div>
-
-                  <div className="mt-5 flex flex-wrap items-center justify-between gap-2 border-t border-[var(--border-light)] pt-4">
-                    <Link
-                      href={`/corridors/${route.slug}`}
-                      className="inline-flex min-h-[44px] items-center gap-1 text-sm font-semibold text-[var(--color-ink-on-light)] underline decoration-[#C5A059] underline-offset-4 hover:text-[var(--color-accent-bronze)]"
-                    >
-                      <span>Checklist & Guide</span>
-                      <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-                    </Link>
-
-                    <a
-                      href={waUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex min-h-[44px] items-center gap-1.5 rounded-sm bg-[var(--color-whatsapp)] px-3 text-xs font-semibold text-[var(--color-parchment-100)] hover:bg-[var(--color-whatsapp-hover)]"
-                    >
-                      <MessageCircle className="h-3.5 w-3.5" aria-hidden="true" />
-                      <span>Ask Desk</span>
-                    </a>
-                  </div>
-                </article>
-              );
-            })}
+          <div className="lg:col-span-6">
+            <figure className="overflow-hidden rounded-sm border border-[var(--border-light-gold)] bg-[var(--color-espresso-950)]">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src="/media/optimized/interstate-02.webp"
+                alt="Long-distance ceremonial transit hearse prepared for interstate highway travel"
+                width={1016}
+                height={729}
+                loading="lazy"
+                className="aspect-[4/3] w-full object-cover object-center"
+              />
+              <figcaption className="border-t border-[var(--border-light)] bg-[var(--color-parchment-100)] px-3.5 py-2 text-xs text-[var(--color-ink-on-light-muted)]">
+                Interstate transit unit ready for local and cross-state
+                repatriation from Ekiti State.
+              </figcaption>
+            </figure>
           </div>
         </div>
 

@@ -1,20 +1,10 @@
 import type { MetadataRoute } from "next";
 import { siteConfig } from "@/config/site";
-import { getActiveCorridors } from "@/data/corridors";
 import { sampleObituaries } from "@/data/tributes";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const base = siteConfig.siteUrl.replace(/\/$/, "");
   const now = new Date();
-
-  const corridorEntries: MetadataRoute.Sitemap = getActiveCorridors().map(
-    (route) => ({
-      url: `${base}/corridors/${route.slug}`,
-      lastModified: now,
-      changeFrequency: "monthly",
-      priority: 0.8,
-    })
-  );
 
   const tributeEntries: MetadataRoute.Sitemap = sampleObituaries.map(
     (item) => ({
@@ -38,7 +28,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "daily",
       priority: 0.8,
     },
-    ...corridorEntries,
     ...tributeEntries,
   ];
 }

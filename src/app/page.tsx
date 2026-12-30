@@ -6,12 +6,9 @@ import { PackagesSection } from "@/components/PackagesSection";
 import { SchedulesSection } from "@/components/SchedulesSection";
 import { TributeHubSection } from "@/components/TributeHubSection";
 import { TwoPathInquiryForm } from "@/components/TwoPathInquiryForm";
-import { getActiveCorridors } from "@/data/corridors";
 import { sampleObituaries } from "@/data/tributes";
 
 export default function HomePage() {
-  const corridors = getActiveCorridors();
-
   return (
     <>
       <Hero />
@@ -20,7 +17,7 @@ export default function HomePage() {
       <PackagesSection />
       <SchedulesSection />
       <TributeHubSection items={sampleObituaries} />
-      <TwoPathInquiryForm corridorNames={corridors.map((c) => c.name)} />
+      <TwoPathInquiryForm />
       <LocationMap />
     </>
   );

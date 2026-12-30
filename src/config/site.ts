@@ -1,7 +1,3 @@
-const rawCorridors =
-  process.env.NEXT_PUBLIC_CORRIDORS ??
-  "ekiti-metro,ekiti-south-west,ekiti-south-east,ekiti-abuja,ekiti-south-south,international-repatriation";
-
 export const siteConfig = {
   businessName:
     process.env.NEXT_PUBLIC_BUSINESS_NAME ||
@@ -27,10 +23,6 @@ export const siteConfig = {
   googleMapsUrl:
     process.env.NEXT_PUBLIC_GOOGLE_MAPS_URL ||
     "https://maps.google.com/?q=No+41+Adin+Quarters+Ilawe-Ekiti+Ekiti+State+Nigeria",
-  activeCorridorSlugs: rawCorridors
-    .split(",")
-    .map((slug) => slug.trim())
-    .filter(Boolean),
   isUsingPlaceholderContacts:
     !process.env.NEXT_PUBLIC_DISPATCH_PHONE ||
     process.env.NEXT_PUBLIC_DISPATCH_PHONE === "+2348000000000",

@@ -1,9 +1,6 @@
 import { siteConfig } from "@/config/site";
-import { getActiveCorridors } from "@/data/corridors";
 
 export function JsonLd() {
-  const corridors = getActiveCorridors();
-
   const schema: Record<string, unknown> = {
     "@context": "https://schema.org",
     "@type": ["FuneralHome", "LocalBusiness"],
@@ -35,10 +32,10 @@ export function JsonLd() {
         closes: "23:59",
       },
     ],
-    areaServed: corridors.map((route) => ({
-      "@type": "AdministrativeArea",
-      name: route.name,
-    })),
+    areaServed: [
+      { "@type": "State", name: "Ekiti State" },
+      { "@type": "Country", name: "Nigeria" },
+    ],
     hasOfferCatalog: {
       "@type": "OfferCatalog",
       name: "Funeral, Undertaking, and Hearse Repatriation Services",

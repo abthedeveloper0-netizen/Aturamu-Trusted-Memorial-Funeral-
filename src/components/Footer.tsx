@@ -6,11 +6,9 @@ import {
   formatPhoneHref,
   siteConfig,
 } from "@/config/site";
-import { getActiveCorridors } from "@/data/corridors";
 import { buildWhatsAppUrl } from "@/lib/whatsapp";
 
 export function Footer() {
-  const corridors = getActiveCorridors();
   const waUrl = buildWhatsAppUrl(
     siteConfig.whatsappNumber,
     `Hello ${siteConfig.businessName}, I would like to speak with your coordinator regarding arrangements.`
@@ -158,23 +156,22 @@ export function Footer() {
             </ul>
           </div>
 
-          {/* Configurable Corridors */}
+          {/* Transit & Coverage */}
           <div className="lg:col-span-3">
             <h2 className="font-serif text-lg font-semibold text-[var(--color-ink-on-dark)]">
-              Corridor Guides
+              Transit & Coverage
             </h2>
-            <ul className="mt-4 space-y-2.5 text-sm">
-              {corridors.map((route) => (
-                <li key={route.slug}>
-                  <Link
-                    href={`/corridors/${route.slug}`}
-                    className="hover:text-[var(--color-ink-on-dark)]"
-                  >
-                    {route.name}
-                  </Link>
-                </li>
-              ))}
-            </ul>
+            <p className="mt-4 text-sm leading-relaxed">
+              Local pickups across Ekiti State, interstate hearse transfers
+              across Nigeria, and repatriation logistics coordinated directly
+              via WhatsApp.
+            </p>
+            <Link
+              href="/#dispatch"
+              className="mt-4 inline-flex items-center text-sm font-semibold text-[var(--color-accent-gold)] underline decoration-[var(--color-accent-gold)]/50 underline-offset-4 hover:decoration-[var(--color-accent-gold)]"
+            >
+              View Transit Services
+            </Link>
           </div>
         </div>
 
