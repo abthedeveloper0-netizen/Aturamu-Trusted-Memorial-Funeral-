@@ -33,6 +33,21 @@ export function TributeHubClient({ items }: TributeHubClientProps) {
     });
   }, [items, query, faithFilter]);
 
+  if (items.length === 0) {
+    return (
+      <div className="card-light rounded-sm p-8 text-center">
+        <p className="font-serif text-2xl font-semibold text-[var(--color-ink-on-light)]">
+          No service notices published yet
+        </p>
+        <p className="mx-auto mt-2 max-w-[52ch] text-sm text-[var(--color-ink-on-light-muted)]">
+          When a family requests a digital programme, their order of service and
+          tribute page will appear here. Use the announcement card maker below
+          to create a shareable WhatsApp notice anytime.
+        </p>
+      </div>
+    );
+  }
+
   return (
     <div>
       {/* Search & Filter Bar */}
